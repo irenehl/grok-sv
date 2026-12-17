@@ -1,0 +1,53 @@
+html{background:#000;-webkit-text-size-adjust:100%}
+body{position:relative;min-height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);overflow-x:clip}
+.art{width:min(26vw,41vh);position:absolute;overflow:visible}
+.bot,.eye{transform-box:fill-box;transform-origin:center}
+.bot,.right>circle,.right>path{animation:drift 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.bot:nth-child(2){animation-delay:-2s;animation-duration:4s}
+.bot:nth-child(3),.right .bot:first-child{animation-delay:-3s}
+.eye{animation:blink 4.8s infinite}
+.bot:nth-child(2) .eye{animation-delay:-1.7s}
+.bot:nth-child(3) .eye,.right .bot:first-child .eye{animation-delay:-3s}
+.right>path.eye{animation:drift 5s ease-in-out infinite,peek 4s infinite}
+@keyframes blink{0%,43%,48%,100%{scale:1 1}45%,46%{scale:1 .08}}
+@keyframes peek{0%,68%,74%,100%{opacity:1}71%{opacity:.1}}
+@keyframes drift{0%,100%{translate:0 0;rotate:-3deg}50%{translate:0 -9px;rotate:4deg}}
+body:focus-within .eye{translate:0 3px}
+body[data-result=ok] .bot{animation:hop .7s ease-in-out 2,drift 5s 1.4s infinite}
+@keyframes hop{50%{translate:0 -18px;rotate:12deg}}
+main:not(.sign){width:min(410px,calc(100vw - 40px));padding:24px 0}
+header small{font-size:12px;letter-spacing:.12em;color:#bdbdbd}
+header h1{font-size:clamp(46px,13vw,72px);margin-top:8px;line-height:1.05}
+header p{font-size:clamp(19px,5.5vw,26px);line-height:1.3}
+form,section{margin:clamp(22px,5vh,44px) auto 0}
+label{font-size:18px;margin-bottom:12px;letter-spacing:-.02em}
+form div{padding:0 12px;min-height:64px;gap:14px;border-radius:18px}
+form span{font-size:20px;padding-right:14px;border-right:1px solid #555}
+form input{appearance:none;box-sizing:border-box;min-width:0;width:6.2em;padding:0;margin:0;font:500 clamp(22px,6.4vw,28px)/1.3 Arial;letter-spacing:.025em;font-variant-numeric:tabular-nums}
+form input::placeholder{color:#aaa;opacity:1}
+form button{margin:12px 0 0;min-height:56px;padding:14px 8px;font-size:18px;border-radius:18px}
+output:not(:empty){display:block;margin-top:10px;color:#ffaccd}
+aside{margin-top:8px}
+summary{cursor:pointer;padding:12px;list-style:none;text-decoration:underline;text-underline-offset:4px}
+summary::-webkit-details-marker{display:none}
+article>a{display:inline-block;padding:18px}
+@media(max-width:850px){
+.art{width:min(22vw,14vh);overflow:hidden}
+.left{top:0;transform:none;bottom:auto;translate:0 -18%}
+.left>g:first-child,.right>g:first-child{display:none}
+.left>g:nth-child(2),.right>g:nth-child(2){display:block}
+.right{bottom:0}
+.left>g:nth-child(2){transform:translate(124px,205px) scale(1.65)}
+.left>g:nth-child(3){transform:translate(48px,375px) rotate(-20deg)}
+.right>g:nth-child(2){transform:translate(174px,391px) scale(.72)}
+main:not(.sign){padding:clamp(40px,11vh,105px) 0}
+}
+@media(max-height:620px),(max-width:850px) and (orientation:landscape){
+.art{display:none}main:not(.sign){padding:15px 0}header h1{font-size:36px}form{margin-top:16px}form div{min-height:54px}
+}
+@media(max-height:460px){header small,header p{display:none}header h1{font-size:28px;margin:0}}
+@media(max-width:850px){body:has(form:focus-within) .art{display:none}main:has(form:focus-within){padding:15px 0}main:has(form:focus-within) header{display:none}body:has(form:focus-within){min-height:0}}
+@media(prefers-reduced-motion:reduce){body *{animation:none!important}}
+@media(min-width:900px) and (min-height:480px){.art{display:block}}
+@media(max-width:600px) and (min-height:520px){.art{display:block;width:16vw}.left>g:nth-child(3){display:none}.right>g:nth-child(2){display:none}}
+@media(min-height:620px) and (max-width:850px){.left>g:nth-child(3),.right>g:nth-child(2){display:block}}
