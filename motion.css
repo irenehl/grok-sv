@@ -1,20 +1,6 @@
 html{background:#000;-webkit-text-size-adjust:100%}
 body{position:relative;min-height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);overflow-x:clip}
 .art{width:min(26vw,41vh);position:absolute;overflow:visible}
-.bot,.eye{transform-box:fill-box;transform-origin:center}
-.bot,.right>circle,.right>path{animation:drift 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-.bot:nth-child(2){animation-delay:-2s;animation-duration:4s}
-.bot:nth-child(3),.right .bot:first-child{animation-delay:-3s}
-.eye{animation:blink 4.8s infinite}
-.bot:nth-child(2) .eye{animation-delay:-1.7s}
-.bot:nth-child(3) .eye,.right .bot:first-child .eye{animation-delay:-3s}
-.right>path.eye{animation:drift 5s ease-in-out infinite,peek 4s infinite}
-@keyframes blink{0%,43%,48%,100%{scale:1 1}45%,46%{scale:1 .08}}
-@keyframes peek{0%,68%,74%,100%{opacity:1}71%{opacity:.1}}
-@keyframes drift{0%,100%{translate:0 0;rotate:-3deg}50%{translate:0 -9px;rotate:4deg}}
-body:focus-within .eye{translate:0 3px}
-body[data-result=ok] .bot{animation:hop .7s ease-in-out 2,drift 5s 1.4s infinite}
-@keyframes hop{50%{translate:0 -18px;rotate:12deg}}
 main:not(.sign){width:min(410px,calc(100vw - 40px));padding:24px 0}
 header small{font-size:12px;letter-spacing:.12em;color:#bdbdbd}
 header h1{font-size:clamp(46px,13vw,72px);margin-top:8px;line-height:1.05}
@@ -37,7 +23,7 @@ article>a{display:inline-block;padding:18px}
 .left>g:first-child,.right>g:first-child{display:none}
 .left>g:nth-child(2),.right>g:nth-child(2){display:block}
 .right{bottom:0}
-.left>g:nth-child(2){transform:translate(124px,205px) scale(1.65)}
+.left>g:nth-child(2){transform:translate(133px,212px) scale(1.55)}
 .left>g:nth-child(3){transform:translate(48px,375px) rotate(-20deg)}
 .right>g:nth-child(2){transform:translate(174px,391px) scale(.72)}
 main:not(.sign){padding:clamp(40px,11vh,105px) 0}
@@ -52,3 +38,9 @@ main:not(.sign){padding:clamp(40px,11vh,105px) 0}
 @media(max-width:600px) and (min-height:520px){.art{display:block;width:16vw}.left>g:nth-child(3){display:none}.right>g:nth-child(2){display:none}}
 @media(min-height:620px) and (max-width:850px){.left>g:nth-child(3),.right>g:nth-child(2){display:block}}
 #code{width:min(44vh,68vw)!important;height:auto!important;aspect-ratio:1;display:block}
+@media(max-width:850px){
+.art{width:min(26vw,16vh)}
+.left{translate:0 -13%}
+.right>g:nth-child(2){transform:translate(135px,325px) scale(.85)}
+}
+@media(min-width:851px) and (max-width:1060px){.art{width:min(24vw,39vh)}}

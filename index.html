@@ -10,7 +10,7 @@ button{background:white;color:black;font:bold 20px Arial;cursor:pointer;border:n
 h2{font-size:clamp(32px,5vmin,50px);line-height:1.04;margin-bottom:14px}section{padding:30px 16px;color:black;border-radius:26px}section p{font-size:21px}
 aside{margin-top:20px;color:#bbb;font-size:15px;line-height:1.6}aside button{display:inline-block;width:auto;padding:12px;font-size:15px;margin:3px;background:#222;color:white}
 main.sign{width:96vw}.sign svg{display:block;width:min(46vh,62vw);margin:3vh auto;background:white;border-radius:7%}.sign h2{font-size:4.3vmin;font-weight:500}
-@media(max-width:850px){.art{width:21vw}.left{top:0;bottom:auto;transform:scaleY(-1)}.art g:nth-child(2){display:none}}
+@media(max-width:850px){.art{width:21vw}.left{top:0;bottom:auto;transform:scaleY(-1)}}
 @media(max-width:600px){.art{width:105px}.left{top:-18px}.right{bottom:-20px}main{padding:84px 0 95px}form{margin-top:32px}.sign h2{font-size:24px}}
 </style><link rel="stylesheet" href="motion.css">
 <svg class="art left" viewBox="0 0 300 650" aria-hidden="true">
@@ -21,7 +21,7 @@ main.sign{width:96vw}.sign svg{display:block;width:min(46vh,62vw);margin:3vh aut
 <svg class="art right" viewBox="0 0 300 650" aria-hidden="true">
 <g class="bot" transform="translate(240 205) rotate(9)"><path fill="#0085ff" d="M-67 53C-100 51 -111 0 -78 -20C-84 -64 -32 -92 2 -64C51 -74 76 -48 72 -18C113 9 84 71 50 60Q12 89 -20 61Q-42 66 -67 53"/><rect class="eye" x="-43" y="-13" width="21" height="51" rx="11"/><rect class="eye" x="-4" y="-13" width="21" height="51" rx="11"/></g>
 <g class="bot" transform="translate(107 352) rotate(-14)"><path d="M-57 0L-9 -74Q0 -86 10 -74L57 0A61 61 0 1 1 -57 0" fill="#ff981c"/><ellipse class="eye" cx="-26" cy="25" rx="15" ry="19"/><circle class="eye" cx="6" cy="22" r="10"/></g>
-<circle cx="238" cy="583" r="145" fill="#00ca82"/><path class="eye" d="M155 552Q162 523 177 506M211 504L239 540" stroke="black" stroke-width="21" stroke-linecap="round" fill="none"/></svg>
+<g class="bot" transform="translate(238 583)"><circle r="145" fill="#00ca82"/><rect class="eye" x="-76" y="-88" width="23" height="52" rx="12"/><rect class="eye" x="-15" y="-88" width="23" height="52" rx="12"/></g></svg>
 <main><header><small>SAN SALVADOR · TECHLAB</small><h1>Grok Bot</h1><p>for Business Owners</p></header>
 <article aria-live="polite"><form><label for="phone">Tu número de teléfono</label>
 <div><span>+503</span><input required id="phone" type="tel" inputmode="numeric" autocomplete="off" maxlength="9" placeholder="0000 0000"></div>
@@ -68,4 +68,4 @@ if(['ok','used','expired'].includes(status))el('article a').hidden=true
 }catch{el('output').textContent='No pudimos confirmar tu entrada. Volvé a intentar.';el('form button').disabled=false}}
 }
 </script>
-</main></html>
+</main><script src="cast.js"></script></html>
