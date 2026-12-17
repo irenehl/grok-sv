@@ -1,0 +1,26 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Equipo · Grok Bot</title>
+<style>*{box-sizing:border-box}body{background:#090909;color:white;font:18px system-ui;text-align:center;padding:25px 16px;margin:auto;max-width:480px}h1{letter-spacing:-.06em;font-size:46px;margin-bottom:0}button,input{width:100%;padding:17px;border:0;border-radius:16px;font:bold 17px system-ui;margin:6px 0}button{background:#eee;color:black;cursor:pointer}#toggle{background:#ffad35}#screen{background:#24d9bd}#total{font-size:32px}a{color:white}#error{color:#ff97a9}</style>
+<h1>Grok Bot</h1><p>Equipo · San Salvador</p>
+<form><input type=password placeholder="Clave del equipo" required aria-label="Clave del equipo"><button>Entrar al panel</button></form>
+<p id="error"></p><section hidden><h2 id="total"></h2><p id="status"></p>
+<button id="toggle"></button><button id="screen">Mostrar QR en esta pantalla</button><button id="download">Descargar asistencia CSV</button><button onclick="location.reload()">Cerrar sesión</button></section><p><a href="./tablet.html">Volver al cartel</a></p>
+<script src="api.js"></script><script>
+const $=s=>document.querySelector(s)
+let staff='',rows=[],live=false
+async function refresh(action='data'){
+ try{
+ const result=await api(action,{staff})
+ rows=result.rows;live=result.live
+ $('form').hidden=true;$('section').hidden=false;$('#error').textContent=''
+ $('#total').textContent=rows.length+' de 114 ingresos'
+ $('#status').textContent=live?'Ingreso abierto':'Ingreso cerrado'
+ $('#toggle').textContent=live?'Cerrar ingreso':'Abrir ingreso real'
+ return true
+ }catch(e){$('#error').textContent=e.message;return false}
+}
+$('form').onsubmit=async e=>{e.preventDefault();staff=$('input').value.trim();if(await refresh())$('input').value=''}
+$('#toggle').onclick=()=>{if(confirm(live?'¿Cerrar el ingreso?':'¿Abrir el ingreso con la lista real?'))refresh(live?'close':'open')}
+$('#screen').onclick=async()=>{try{const r=await api('screen',{staff});sessionStorage.screenKey=r.screen;location.replace('./tablet.html')}catch(e){$('#error').textContent=e.message}}
+$('#download').onclick=async()=>{if(!await refresh())return;let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([['guest_id,entrada_UTC',...rows.map(x=>x.guest+','+x.arrived)].join('\r\n')]));a.download='asistencia-grok.csv';a.click()}
+setInterval(()=>{if(!$('section').hidden&&!document.hidden)refresh()},12000)
+</script></html>

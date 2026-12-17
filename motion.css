@@ -51,3 +51,4 @@ main:not(.sign){padding:clamp(40px,11vh,105px) 0}
 @media(min-width:900px) and (min-height:480px){.art{display:block}}
 @media(max-width:600px) and (min-height:520px){.art{display:block;width:16vw}.left>g:nth-child(3){display:none}.right>g:nth-child(2){display:none}}
 @media(min-height:620px) and (max-width:850px){.left>g:nth-child(3),.right>g:nth-child(2){display:block}}
+#code{width:min(44vh,68vw)!important;height:auto!important;aspect-ratio:1;display:block}

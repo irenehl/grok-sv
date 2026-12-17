@@ -22,29 +22,50 @@ main.sign{width:96vw}.sign svg{display:block;width:min(46vh,62vw);margin:3vh aut
 <g class="bot" transform="translate(240 205) rotate(9)"><path fill="#0085ff" d="M-67 53C-100 51 -111 0 -78 -20C-84 -64 -32 -92 2 -64C51 -74 76 -48 72 -18C113 9 84 71 50 60Q12 89 -20 61Q-42 66 -67 53"/><rect class="eye" x="-43" y="-13" width="21" height="51" rx="11"/><rect class="eye" x="-4" y="-13" width="21" height="51" rx="11"/></g>
 <g class="bot" transform="translate(107 352) rotate(-14)"><path d="M-57 0L-9 -74Q0 -86 10 -74L57 0A61 61 0 1 1 -57 0" fill="#ff981c"/><ellipse class="eye" cx="-26" cy="25" rx="15" ry="19"/><circle class="eye" cx="6" cy="22" r="10"/></g>
 <circle cx="238" cy="583" r="145" fill="#00ca82"/><path class="eye" d="M155 552Q162 523 177 506M211 504L239 540" stroke="black" stroke-width="21" stroke-linecap="round" fill="none"/></svg>
-<main><header><small>DEMO · SAN SALVADOR</small><h1>Grok Bot</h1><p>for Business Owners</p></header>
+<main><header><small>SAN SALVADOR · TECHLAB</small><h1>Grok Bot</h1><p>for Business Owners</p></header>
 <article aria-live="polite"><form><label for="phone">Tu número de teléfono</label>
 <div><span>+503</span><input required id="phone" type="tel" inputmode="numeric" autocomplete="off" maxlength="9" placeholder="0000 0000"></div>
 <button>Confirmar entrada →</button><output></output></form></article>
-<aside><details><summary>Probar con un ejemplo</summary><button data-id="1">Aprobado</button><button data-id="2">Pendiente</button><button data-id="3">No aprobado</button><button data-id="4">En espera</button></details></aside>
-<script>
+<aside><button id="email">Usar mi correo</button><button id="foreign">Otro país</button></aside>
+<script src="./api.js"></script><script>
 const el=s=>document.querySelector(s),phone=el('input')
-phone.oninput=()=>{let d=phone.value.replace(/[^0-9]/g,'').slice(0,8);phone.value=d.slice(0,4)+(d.length>4?' '+d.slice(4):'');el('output').textContent=''}
-document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{phone.value='0000 000'+b.dataset.id;el('details').open=false;el('output').textContent=''})
-const states={changed:['#ddd','Recargá la página','El equipo cambió el modo de ingreso.'],ok:['#00cf88','¡Pasá!','Solo prueba. Sin validez para entrar.'],used:['#72bcff','Ya registraste tu entrada','Si necesitás ayuda, hablá con el equipo.'],wait:['#ffb632','Lista de espera','Todavía no tenés un cupo. Consultá al equipo antes de entrar.'],no:['#ff6585','Solicitud no aprobada','No se registró tu ingreso. Acercate al equipo.'],pending:['#ffb632','Pendiente de aprobación','Esperá la confirmación del equipo.'],missing:['#ddd','Registro no encontrado','Probá con tu correo o consultá al equipo.']}
+const pass=location.hash.slice(1)
+let mode='local'
+if(!pass){
+ el('article').innerHTML='<p style="margin-top:30px">Escaneá el QR de la entrada para registrar tu llegada.</p>'
+ el('aside').hidden=true
+}else{
+function choose(m){
+ mode=m;phone.value=''
+ phone.type=m==='email'?'email':'tel';phone.inputMode=m==='email'?'email':m==='local'?'numeric':'tel'
+ phone.maxLength=m==='local'?16:m==='email'?254:24
+ phone.autocomplete=m==='email'?'email':'tel'
+ phone.placeholder=m==='local'?'0000 0000':m==='email'?'tu@correo.com':'+1 000 000 0000'
+ phone.style.width=m==='local'?'':'95%';phone.style.fontSize=m==='local'?'':'19px'
+ el('span').hidden=m!=='local'
+ el('label').textContent=m==='email'?'Correo de tu registro':m==='local'?'Tu número de teléfono':'Número con código de país'
+ el('#email').textContent=m==='local'?'Usar mi correo':'Usar número de El Salvador'
+ el('#foreign').hidden=m==='intl'
+ el('output').textContent='';phone.focus()
+}
+el('#email').onclick=()=>choose(mode==='local'?'email':'local')
+el('#foreign').onclick=()=>choose('intl')
+phone.oninput=()=>{if(mode==='local'){let d=phone.value.replace(/[^0-9]/g,'');if(d.length===11&&d.startsWith('503'))d=d.slice(3);phone.value=d.slice(0,4)+(d.length>4?' '+d.slice(4):'')}el('output').textContent=''}
+const states={expired:["#ffb632","Escaneá de nuevo","Este QR venció o el ingreso está cerrado. Usá el QR actual de la tablet."],changed:['#ddd','Recargá la página','El equipo cambió el modo de ingreso.'],ok:['#00cf88','¡Pasá!','Entrada registrada. Mostrá esta pantalla al equipo.'],used:['#72bcff','Ya registraste tu entrada','Si necesitás ayuda, hablá con el equipo.'],wait:['#ffb632','Lista de espera','Todavía no tenés un cupo. Consultá al equipo antes de entrar.'],no:['#ff6585','Solicitud no aprobada','No se registró tu ingreso. Acercate al equipo.'],pending:['#ffb632','Pendiente de aprobación','Esperá la confirmación del equipo.'],missing:['#ddd','Registro no encontrado','Probá con tu correo o consultá al equipo.']}
 el('form').onsubmit=async e=>{
 e.preventDefault()
 let n=phone.value.trim()
-if(n.replace(/[^0-9]/g,'').length<8){el('output').textContent='Revisá tu número.';return}
+if(mode!=='email'&&(mode==='local'?n.replace(/[^0-9]/g,'').length!==8:n.replace(/[^0-9]/g,'').length<8)){el('output').textContent='Revisá tu número.';return}
 el('form button').disabled=true
 try{
-const response={json:()=>({'00000001':'ok','00000002':'pending','00000003':'no','00000004':'wait'})[n.replace(/ /g,'')]||'missing'}
-const status=await response.json()
+const status=await api('check',{pass,phone:n})
 document.body.dataset.result=status
 phone.blur()
 const [color,title,msg]=states[status]
 document.querySelectorAll('aside').forEach(x=>x.hidden=true)
-el('article').innerHTML='<section style="background:'+color+'"><h2>'+title+'</h2><p>'+msg+'</p></section><a href="">Volver al inicio</a>'
+el('article').innerHTML='<section style="background:'+color+'"><h2>'+title+'</h2><p>'+msg+'</p></section><a href="#" onclick="location.reload();return false">Volver a intentar</a>'
+if(['ok','used','expired'].includes(status))el('article a').hidden=true
 }catch{el('output').textContent='No pudimos confirmar tu entrada. Volvé a intentar.';el('form button').disabled=false}}
+}
 </script>
 </main></html>

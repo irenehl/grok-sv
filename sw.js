@@ -1,3 +1,11 @@
-const version='grok-demo-v3'
-self.addEventListener('install',e=>e.waitUntil(caches.open(version).then(c=>c.addAll(['./','./tablet.html','./app.js','./motion.css','./entrada.png','./manifest.webmanifest','./192.png','./512.png']))))
-self.addEventListener('fetch',e=>{if(e.request.method==='GET')e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)))})
+const version='grok-live-v1'
+self.addEventListener('install',e=>e.waitUntil((async()=>{
+const c=await caches.open(version)
+await c.addAll(['./','./tablet.html','./app.js','./motion.css','./api.js','./qr.js','./equipo.html','./manifest.webmanifest','./192.png','./512.png'])
+await self.skipWaiting()
+})()))
+self.addEventListener('activate',e=>e.waitUntil((async()=>{
+for(const k of await caches.keys())if(k.startsWith('grok-demo-'))await caches.delete(k)
+await self.clients.claim()
+})()))
+self.addEventListener('fetch',e=>{if(e.request.method==='GET'&&e.request.url.startsWith(self.registration.scope))e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)))})
