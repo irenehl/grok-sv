@@ -1,0 +1,62 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Grok Bot · San Salvador</title>
+<style>
+[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:black;color:white;text-align:center;font:18px Arial,sans-serif;min-height:100vh;min-height:100svh;display:grid;place-items:center}
+.art{position:fixed;width:min(29vw,44vh);bottom:0;pointer-events:none}.left{left:0}.right{right:0}
+main{width:min(90vw,430px);position:relative;padding:32px 0}h1,h2,p{margin:0;letter-spacing:-.05em}h1{font-size:clamp(46px,8vmin,80px);font-weight:500}p{font-size:clamp(22px,3.4vmin,36px)}small,nav{font-size:14px;color:#bbb}a{color:inherit}nav{margin-top:28px}nav a{padding:10px}
+form,section{margin:42px auto 22px}label{display:block;font-size:23px;letter-spacing:-.04em;margin-bottom:14px}
+div,button{width:100%;border-radius:22px;display:flex;align-items:center;justify-content:center;gap:15px;padding:18px 0;background:#191919;border:1px solid #555}
+div:focus-within{outline:2px solid #12caba}input{background:none;border:none;outline:none;font:28px Arial;color:white;width:9ch;letter-spacing:.04em}span{color:#bbb;font-size:22px}
+button{background:white;color:black;font:bold 20px Arial;cursor:pointer;border:none;margin:14px auto}button:disabled{opacity:.55}
+h2{font-size:clamp(32px,5vmin,50px);line-height:1.04;margin-bottom:14px}section{padding:30px 16px;color:black;border-radius:26px}section p{font-size:21px}
+aside{margin-top:20px;color:#bbb;font-size:15px;line-height:1.6}aside button{display:inline-block;width:auto;padding:12px;font-size:15px;margin:3px;background:#222;color:white}
+main.sign{width:96vw}.sign svg{display:block;width:min(46vh,62vw);margin:3vh auto;background:white;border-radius:7%}.sign h2{font-size:4.3vmin;font-weight:500}
+@media(max-width:850px){.art{width:21vw}.left{top:0;bottom:auto;transform:scaleY(-1)}.art g:nth-child(2){display:none}}
+@media(max-width:600px){.art{width:105px}.left{top:-18px}.right{bottom:-20px}main{padding:84px 0 95px}form{margin-top:32px}.sign h2{font-size:24px}}
+</style>
+<svg class="art left" viewBox="0 0 300 650" aria-hidden="true">
+<g transform="translate(52 504) rotate(-37)"><ellipse rx="145" ry="182" fill="white"/><g fill="black"><rect x="-39" y="-83" width="34" height="72" rx="17"/><rect x="37" y="-83" width="30" height="72" rx="15"/></g></g>
+<g transform="translate(174 220) rotate(14)"><path fill="#ff2393" d="M-52 20Q-59 6 -18 -49Q0 -76 15 -49L55 17Q74 61 0 55Q-56 53 -52 20"/><rect x="-9" y="-24" width="11" height="22" rx="6"/><rect x="14" y="-21" width="10" height="21" rx="6"/></g>
+<g transform="translate(45 284) rotate(-23)"><rect x="-32" y="-31" width="65" height="62" rx="20" fill="#12caba"/><rect x="-11" y="-8" width="9" height="21" rx="5"/><rect x="7" y="-8" width="9" height="21" rx="5"/></g>
+</svg>
+<svg class="art right" viewBox="0 0 300 650" aria-hidden="true">
+<g transform="translate(240 205) rotate(9)"><path fill="#0085ff" d="M-67 53C-100 51 -111 0 -78 -20C-84 -64 -32 -92 2 -64C51 -74 76 -48 72 -18C113 9 84 71 50 60Q12 89 -20 61Q-42 66 -67 53"/><rect x="-43" y="-13" width="21" height="51" rx="11"/><rect x="-4" y="-13" width="21" height="51" rx="11"/></g>
+<g transform="translate(107 352) rotate(-14)"><path d="M-57 0L-9 -74Q0 -86 10 -74L57 0A61 61 0 1 1 -57 0" fill="#ff981c"/><ellipse cx="-26" cy="25" rx="15" ry="19"/><circle cx="6" cy="22" r="10"/></g>
+<circle cx="238" cy="583" r="145" fill="#00ca82"/><path d="M155 552Q162 523 177 506M211 504L239 540" stroke="black" stroke-width="21" stroke-linecap="round" fill="none"/></svg>
+<main class=""><small>PRUEBA · SIN REGISTRO REAL</small><h1>Grok Bot</h1><p>for Business Owners</p>
+<aside>Probá 00000001 para ver el ingreso aprobado.<br>02 al final para pendiente, 03 para rechazo y 04 para lista de espera.</aside><article aria-live="polite"><form><label for="phone">¿Con qué número te registraste?</label><div><span>+503</span><input required id="phone" type="tel" inputmode="numeric" autocomplete="off" placeholder="0000 0000"></div><button>Confirmar mi entrada →</button><output></output></form></article>
+<aside hidden><button id="alternate">Usar mi correo</button><button id="intl">Otro país</button></aside>
+<script>
+const el=s=>document.querySelector(s),phone=el('input')
+let mode='local'
+function choose(m){
+ mode=m
+ phone.value=''
+ phone.type=m==='email'?'email':'tel'
+ phone.inputMode=phone.type
+ phone.autocomplete=phone.type
+ phone.placeholder=m==='email'?'tu@correo.com':m==='intl'?'+1 000 000 0000':'0000 0000'
+ phone.style.width=m==='local'?'9ch':'85%'
+ phone.style.fontSize=m==='local'?'28px':'20px'
+ el('span').hidden=m!=='local'
+ el('label').textContent=m==='email'?'¿Con qué correo te registraste?':m==='intl'?'Número con código de país':'¿Con qué número te registraste?'
+ el('#alternate').textContent=m==='local'?'Usar mi correo':'Usar número de El Salvador'
+ el('#intl').hidden=m==='intl'
+ el('output').textContent=''
+ phone.focus()
+}
+el('#alternate').onclick=()=>choose(mode==='local'?'email':'local')
+el('#intl').onclick=()=>choose('intl')
+const states={changed:['#ddd','Recargá la página','El equipo cambió el modo de ingreso.'],ok:['#00cf88','¡Pasá!','Solo prueba. Sin validez para entrar.'],used:['#72bcff','Ya registraste tu entrada','Si necesitás ayuda, hablá con el equipo.'],wait:['#ffb632','Lista de espera','Todavía no tenés un cupo. Consultá al equipo antes de entrar.'],no:['#ff6585','Solicitud no aprobada','No se registró tu ingreso. Acercate al equipo.'],pending:['#ffb632','Pendiente de aprobación','Esperá la confirmación del equipo.'],missing:['#ddd','Registro no encontrado','Probá con tu correo o consultá al equipo.']}
+el('form').onsubmit=async e=>{
+e.preventDefault()
+let n=phone.value.trim()
+if(mode!=='email'&&n.replace(/[^0-9]/g,'').length<8){el('output').textContent='Revisá tu número.';return}
+el('form button').disabled=true
+try{
+const response={json:()=>({'00000001':'ok','00000002':'pending','00000003':'no','00000004':'wait'})[n.replace(/ /g,'')]||'missing'}
+const [color,title,msg]=states[await response.json()]
+document.querySelectorAll('aside').forEach(x=>x.hidden=true)
+el('article').innerHTML='<section style="background:'+color+'"><h2>'+title+'</h2><p>'+msg+'</p></section><a href="">Volver al inicio</a>'
+}catch{el('output').textContent='No pudimos confirmar tu entrada. Volvé a intentar.';el('form button').disabled=false}}
+</script>
+</main></html>
