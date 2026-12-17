@@ -44,3 +44,17 @@ main:not(.sign){padding:clamp(40px,11vh,105px) 0}
 .right>g:nth-child(2){transform:translate(135px,325px) scale(.85)}
 }
 @media(min-width:851px) and (max-width:1060px){.art{width:min(24vw,39vh)}}
+@media(max-width:850px){
+body .art{display:block}
+body:has(form:focus-within) .art{display:block;width:60px;top:0;bottom:auto}
+body:has(form:focus-within) .left{translate:0 -18%}
+body:has(form:focus-within) .right{translate:0 -52%}
+body:has(form:focus-within) .right>g:last-child,
+body:has(form:focus-within) .left>g:last-child{display:none}
+body:has(form:focus-within) .right>g:nth-child(2){display:block;transform:translate(154px,452px) scale(1.26)}
+body:has(form:focus-within) .left>g:nth-child(2){transform:translate(136px,248px) scale(1.44)}
+body:has(form:focus-within) main:not(.sign){padding:18px 0 10px}
+body:has(form:focus-within) form{margin-top:0}
+body:has(form:focus-within) label{padding:0 36px;font-size:17px}
+}
+@media(max-height:520px){body .art{display:block;width:min(14vw,90px)}}
