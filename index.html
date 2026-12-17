@@ -51,7 +51,7 @@ function choose(m){
 el('#email').onclick=()=>choose(mode==='local'?'email':'local')
 el('#foreign').onclick=()=>choose('intl')
 phone.oninput=()=>{if(mode==='local'){let d=phone.value.replace(/[^0-9]/g,'');if(d.length===11&&d.startsWith('503'))d=d.slice(3);phone.value=d.slice(0,4)+(d.length>4?' '+d.slice(4):'')}el('output').textContent=''}
-const states={expired:["#ffb632","Escaneá de nuevo","Este QR venció o el ingreso está cerrado. Usá el QR actual de la tablet."],changed:['#ddd','Recargá la página','El equipo cambió el modo de ingreso.'],ok:['#00cf88','¡Pasá!','Entrada registrada. Mostrá esta pantalla al equipo.'],used:['#72bcff','Ya registraste tu entrada','Si necesitás ayuda, hablá con el equipo.'],wait:['#ffb632','Lista de espera','Todavía no tenés un cupo. Consultá al equipo antes de entrar.'],no:['#ff6585','Solicitud no aprobada','No se registró tu ingreso. Acercate al equipo.'],pending:['#ffb632','Pendiente de aprobación','Esperá la confirmación del equipo.'],missing:['#ddd','Registro no encontrado','Probá con tu correo o consultá al equipo.']}
+const states={closed:["#ffb632","Ingreso cerrado","Volvé a intentar cuando el equipo abra la entrada."],expired:["#ffb632","Escaneá de nuevo","Usá el QR fijo del evento."],changed:['#ddd','Recargá la página','El equipo cambió el modo de ingreso.'],ok:['#00cf88','¡Pasá!','Entrada registrada. Mostrá esta pantalla al equipo.'],used:['#72bcff','Ya registraste tu entrada','Si necesitás ayuda, hablá con el equipo.'],wait:['#ffb632','Lista de espera','Todavía no tenés un cupo. Consultá al equipo antes de entrar.'],no:['#ff6585','Solicitud no aprobada','No se registró tu ingreso. Acercate al equipo.'],pending:['#ffb632','Pendiente de aprobación','Esperá la confirmación del equipo.'],missing:['#ddd','Registro no encontrado','Probá con tu correo o consultá al equipo.']}
 el('form').onsubmit=async e=>{
 e.preventDefault()
 let n=phone.value.trim()
@@ -63,7 +63,7 @@ document.body.dataset.result=status
 phone.blur()
 const [color,title,msg]=states[status]
 document.querySelectorAll('aside').forEach(x=>x.hidden=true)
-el('article').innerHTML='<section style="background:'+color+'"><h2>'+title+'</h2><p>'+msg+'</p></section><a href="#" onclick="location.reload();return false">Volver a intentar</a>'
+el('article').innerHTML='<section style="background:'+color+'"><h2>'+title+'</h2><p>'+msg+'</p></section><a href="" onclick="location.reload();return false">Volver a intentar</a>'
 if(['ok','used','expired'].includes(status))el('article a').hidden=true
 }catch{el('output').textContent='No pudimos confirmar tu entrada. Volvé a intentar.';el('form button').disabled=false}}
 }

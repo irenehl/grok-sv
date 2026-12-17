@@ -3,8 +3,8 @@
 <h1>Grok Bot</h1><p>Equipo · San Salvador</p>
 <form><input type=password placeholder="Clave del equipo" required aria-label="Clave del equipo"><button>Entrar al panel</button></form>
 <p id="error"></p><section hidden><h2 id="total"></h2><p id="status"></p>
-<button id="toggle"></button><button id="screen">Mostrar QR en esta pantalla</button><button id="download">Descargar asistencia CSV</button><button onclick="location.reload()">Cerrar sesión</button></section><p><a href="./tablet.html">Volver al cartel</a></p>
-<script src="api.js"></script><script>
+<button id="toggle"></button><button id="screen">Mostrar QR en esta pantalla</button><button id="saveQR">Guardar QR fijo en PNG</button><button id="download">Descargar asistencia CSV</button><button onclick="location.reload()">Cerrar sesión</button></section><p><a href="./tablet.html">Volver al cartel</a></p>
+<script src="qr.js"></script><script src="api.js"></script><script>
 const $=s=>document.querySelector(s)
 let staff='',rows=[],live=false
 async function refresh(action='data'){
@@ -21,6 +21,17 @@ async function refresh(action='data'){
 $('form').onsubmit=async e=>{e.preventDefault();staff=$('input').value.trim();if(await refresh())$('input').value=''}
 $('#toggle').onclick=()=>{if(confirm(live?'¿Cerrar el ingreso?':'¿Abrir el ingreso con la lista real?'))refresh(live?'close':'open')}
 $('#screen').onclick=async()=>{try{const r=await api('screen',{staff});sessionStorage.screenKey=r.screen;location.replace('./tablet.html')}catch(e){$('#error').textContent=e.message}}
+$('#saveQR').onclick=async()=>{
+try{
+ const {screen}=await api('screen',{staff})
+ const {pass}=await api('qr',{screen})
+ if(!pass||pass.includes('.'))throw Error('Actualizá la página e intentá de nuevo.')
+ const canvas=document.createElement('canvas')
+ await drawQR(canvas,new URL('./#'+pass,location.href).href)
+ const a=document.createElement('a')
+ a.href=canvas.toDataURL();a.download='Grok-Bot-QR.png';a.click()
+}catch(e){$('#error').textContent=e.message}
+}
 $('#download').onclick=async()=>{if(!await refresh())return;let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([['guest_id,entrada_UTC',...rows.map(x=>x.guest+','+x.arrived)].join('\r\n')]));a.download='asistencia-grok.csv';a.click()}
 setInterval(()=>{if(!$('section').hidden&&!document.hidden)refresh()},12000)
 </script></html>

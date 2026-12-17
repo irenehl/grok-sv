@@ -12,12 +12,13 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)stay()})
 stay()
 const code=by('code')
 function clearSign(msg){code.hidden=true;by('message').textContent=msg}
+let displayed=''
 async function update(){
  if(!sessionStorage.screenKey){clearSign('Entrá en Equipo para activar el cartel');return}
  try{
  const data=await api('qr',{screen:sessionStorage.screenKey})
  if(!data.live){clearSign('Ingreso cerrado');return}
- await drawQR(code,new URL('./#'+data.pass,location.href).href)
+ if(displayed!==data.pass){await drawQR(code,new URL('./#'+data.pass,location.href).href);displayed=data.pass}
  code.hidden=false;by('message').textContent='Escaneá para ingresar'
  }catch{clearSign('Revisá la conexión o volvé a entrar en Equipo')}
 }
